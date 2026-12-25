@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="stylize.rgbsplit" name="RGB Split" category="Stylize" order="8" thumbnail="effects/thumb/rgb_split.png">
+    <param key="amount" label="Amount" min="0" max="80" default="14" unit="px" type="slider"/>
+    <padding param="amount" scale="1"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  vec2 d = vec2(u_amount * uPx / uRes.x, 0.0);
+  vec4 r = samp(uv + d); vec4 g = samp(uv); vec4 b = samp(uv - d);
+  return vec4(r.r, g.g, b.b, max(g.a, max(r.a, b.a)));
+}
+]]></pass>
+</effect>

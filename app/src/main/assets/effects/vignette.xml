@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="visual.vignette" name="Vignette" category="Visual" order="12" thumbnail="effects/thumb/vignette.png">
+    <param key="amount" label="Amount" min="0" max="1" default="0.7" type="slider"/>
+    <param key="size" label="Size" min="0" max="1" default="0.35" type="slider"/>
+    <param key="softness" label="Softness" min="0" max="1" default="0.5" type="slider"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  vec4 c = samp(uv);
+  vec2 p = (uv - 0.5) * 2.0;
+  float d = length(p) / 1.41421;
+  float v = smoothstep(u_size, u_size + u_softness + 0.001, d);
+  return vec4(unp(c) * (1.0 - u_amount * v) * c.a, c.a);
+}
+]]></pass>
+</effect>

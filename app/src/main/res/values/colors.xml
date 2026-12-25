@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="uf_black">#000000</color>
+    <color name="uf_surface">#111113</color>
+    <color name="uf_surface2">#1B1B1E</color>
+    <color name="uf_green">#00FF00</color>
+    <color name="uf_text">#FFFFFF</color>
+    <color name="uf_muted">#9A9AA2</color>
+    <color name="ic_launcher_background">#000000</color>
+</resources>

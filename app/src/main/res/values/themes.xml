@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ultraflow" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/uf_black</item>
+        <item name="android:colorBackground">@color/uf_black</item>
+        <item name="android:statusBarColor">@color/uf_black</item>
+        <item name="android:navigationBarColor">@color/uf_black</item>
+        <item name="android:colorAccent">@color/uf_green</item>
+        <item name="android:colorPrimary">@color/uf_surface</item>
+        <item name="android:colorControlActivated">@color/uf_green</item>
+        <item name="android:textColorPrimary">@color/uf_text</item>
+        <item name="android:textColorSecondary">@color/uf_muted</item>
+        <item name="android:alertDialogTheme">@style/Theme.Ultraflow.Dialog</item>
+    </style>
+
+    <style name="Theme.Ultraflow.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/uf_green</item>
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+        <item name="android:textColorPrimary">@color/uf_text</item>
+    </style>
+
+    <style name="Theme.Ultraflow.Splash" parent="Theme.Ultraflow">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

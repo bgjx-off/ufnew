@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="text.animate" name="Text Animation" category="Text" order="2" thumbnail="effects/thumb/text_animation.png">
+    <param key="duration" label="Duration" min="0.2" max="5" default="1.2" unit="s" type="slider"/>
+    <param key="pieces" label="Pieces" min="1" max="30" default="10" type="slider"/>
+    <param key="rise" label="Rise" min="-200" max="200" default="50" unit="px" type="slider"/>
+    <padding param="rise" scale="1"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  float i = floor(clamp(uv.x, 0.0, 0.999) * u_pieces);
+  float t = clamp(uTime / u_duration * (u_pieces + 2.0) - i, 0.0, 2.0) / 2.0;
+  float e = 1.0 - pow(1.0 - t, 3.0);
+  return samp(uv + vec2(0.0, (1.0 - e) * u_rise * uPx / uRes.y)) * e;
+}
+]]></pass>
+</effect>

@@ -1,0 +1,64 @@
+name: Ultraflow build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install SDK packages
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+      - name: Test and build app
+        run: bash gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Collect build diagnostics
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build-diagnostics
+          if [ -d app/build/reports ]; then cp -R app/build/reports build-diagnostics/; fi
+          if [ -d app/build/test-results ]; then cp -R app/build/test-results build-diagnostics/; fi
+          if [ -d app/build/outputs ]; then cp -R app/build/outputs build-diagnostics/; fi
+          find app/build -type f \
+            \( -name '*.log' -o -name '*.txt' -o -name '*.html' \) \
+            -not -path '*/intermediates/*' -not -path '*/tmp/*' \
+            -exec cp --parents '{}' build-diagnostics/ \; 2>/dev/null || true
+          echo "APK files found:" > build-diagnostics/build-summary.txt
+          find app/build/outputs/apk -type f -name '*.apk' -print >> build-diagnostics/build-summary.txt 2>/dev/null || true
+      # Publish an installable APK only when the Gradle build actually succeeds.
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Ultraflow-debug-apk
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+      # Keep diagnostics available on failed builds without presenting them as an APK.
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Ultraflow-build-diagnostics
+          path: |
+            app/build/reports/
+            build-diagnostics/
+          if-no-files-found: warn

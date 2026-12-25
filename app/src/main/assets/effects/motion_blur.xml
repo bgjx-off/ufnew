@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="blur.motion" name="Motion Blur" category="Blur" order="4" thumbnail="effects/thumb/motion_blur.png">
+    <param key="distance" label="Distance" min="0" max="300" default="60" unit="px" type="slider"/>
+    <param key="angle" label="Angle" min="0" max="360" default="0" unit="°" type="slider"/>
+    <padding param="distance" scale="1"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  float a = radians(u_angle);
+  vec2 d = vec2(cos(a), sin(a)) * (u_distance * uPx) / uRes;
+  vec4 sum = vec4(0.0);
+  for (int i = 0; i < 24; i++) { float t = float(i) / 23.0; sum += samp(uv - d * t); }
+  return sum / 24.0;
+}
+]]></pass>
+</effect>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="motion.oscillate" name="Oscillate" category="Motion" order="6" thumbnail="effects/thumb/oscillate.png">
+    <param key="distance" label="Distance" min="0" max="300" default="60" unit="px" type="slider"/>
+    <param key="speed" label="Speed" min="0" max="10" default="1.5" unit="Hz" type="slider"/>
+    <param key="angle" label="Angle" min="0" max="360" default="90" unit="°" type="slider"/>
+    <padding param="distance" scale="1"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  float a = radians(u_angle);
+  float o = sin(uTime * u_speed * 6.28318) * u_distance * uPx;
+  return samp(uv - vec2(cos(a), sin(a)) * o / uRes);
+}
+]]></pass>
+</effect>

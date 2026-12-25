@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="tile.tiles" name="Tiles" category="Stylize" order="1" thumbnail="effects/thumb/tiles.png">
+    <param key="count" label="Tiles" min="1" max="10" default="3" type="slider"/>
+    <param key="gap" label="Gap" min="0" max="0.3" default="0.02" type="slider"/>
+    <param key="mirror" label="Mirror edges" default="true" type="toggle"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  vec2 p = (uv - 0.5) * u_count + 0.5;
+  vec2 f = fract(p);
+  if (u_mirror > 0.5) f = mix(f, 1.0 - f, mod(floor(p), 2.0));
+  vec2 g = step(vec2(u_gap * 0.5), fract(p)) * step(fract(p), vec2(1.0 - u_gap * 0.5));
+  return samp(f) * g.x * g.y;
+}
+]]></pass>
+</effect>

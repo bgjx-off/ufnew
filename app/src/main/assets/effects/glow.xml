@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="visual.glow" name="Glow" category="Visual" order="10" thumbnail="effects/thumb/glow.png">
+    <param key="threshold" label="Threshold" min="0" max="1" default="0.55" type="slider"/>
+    <param key="radius" label="Radius" min="0" max="100" default="24" unit="px" type="slider"/>
+    <param key="intensity" label="Intensity" min="0" max="3" default="1.2" type="slider"/>
+    <param key="color" label="Color" default="#FFFFFF" type="color"/>
+    <padding param="radius" scale="1.6"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  vec4 c = samp(uv);
+  vec3 r = unp(c);
+  float lum = dot(r, vec3(0.2126, 0.7152, 0.0722));
+  float m = smoothstep(u_threshold, u_threshold + 0.2, lum) * c.a;
+  return vec4(r * m, m);
+}
+]]></pass>
+    <pass dx="1" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  float r = u_radius * uPx;
+  if (r < 0.5) return samp(uv);
+  vec2 stp = uDir / uRes * (r / 10.0);
+  vec4 sum = vec4(0.0); float ws = 0.0;
+  for (int i = -10; i <= 10; i++) {
+    float f = float(i);
+    float w = exp(-0.5 * f * f / 11.0);
+    sum += samp(uv + stp * f) * w; ws += w;
+  }
+  return sum / ws;
+}
+]]></pass>
+    <pass dx="0" dy="1"><![CDATA[
+vec4 fx(vec2 uv){
+  float r = u_radius * uPx;
+  if (r < 0.5) return samp(uv);
+  vec2 stp = uDir / uRes * (r / 10.0);
+  vec4 sum = vec4(0.0); float ws = 0.0;
+  for (int i = -10; i <= 10; i++) {
+    float f = float(i);
+    float w = exp(-0.5 * f * f / 11.0);
+    sum += samp(uv + stp * f) * w; ws += w;
+  }
+  return sum / ws;
+}
+]]></pass>
+    <pass dx="0" dy="0" needsOriginal="true"><![CDATA[
+vec4 fx(vec2 uv){
+  vec4 o = orig(uv);
+  vec4 g = samp(uv);
+  vec3 add = g.rgb * u_color * u_intensity;
+  return vec4(o.rgb + add, clamp(max(o.a, g.a * u_intensity), 0.0, 1.0));
+}
+]]></pass>
+</effect>

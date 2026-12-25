@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="stylize.glitch" name="Glitch" category="Stylize" order="9" thumbnail="effects/thumb/glitch.png">
+    <param key="amount" label="Amount" min="0" max="200" default="50" unit="px" type="slider"/>
+    <param key="rows" label="Slices" min="2" max="60" default="18" type="slider"/>
+    <param key="speed" label="Speed" min="0" max="30" default="8" type="slider"/>
+    <padding param="amount" scale="0.5"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  vec2 k = vec2(floor(uv.y * u_rows), floor(uTime * u_speed));
+  float o = (hash(k) - 0.5) * step(0.65, hash(k + 7.3)) * u_amount * uPx / uRes.x;
+  return samp(uv + vec2(o, 0.0));
+}
+]]></pass>
+</effect>

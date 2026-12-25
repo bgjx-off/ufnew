@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="blur.gaussian" name="Gaussian Blur" category="Blur" order="5" thumbnail="effects/thumb/gaussian_blur.png">
+    <param key="radius" label="Radius" min="0" max="100" default="16" unit="px" type="slider"/>
+    <padding param="radius" scale="1.6"/>
+    <pass dx="1" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  float r = u_radius * uPx;
+  if (r < 0.5) return samp(uv);
+  vec2 stp = uDir / uRes * (r / 10.0);
+  vec4 sum = vec4(0.0); float ws = 0.0;
+  for (int i = -10; i <= 10; i++) {
+    float f = float(i);
+    float w = exp(-0.5 * f * f / 11.0);
+    sum += samp(uv + stp * f) * w; ws += w;
+  }
+  return sum / ws;
+}
+]]></pass>
+    <pass dx="0" dy="1"><![CDATA[
+vec4 fx(vec2 uv){
+  float r = u_radius * uPx;
+  if (r < 0.5) return samp(uv);
+  vec2 stp = uDir / uRes * (r / 10.0);
+  vec4 sum = vec4(0.0); float ws = 0.0;
+  for (int i = -10; i <= 10; i++) {
+    float f = float(i);
+    float w = exp(-0.5 * f * f / 11.0);
+    sum += samp(uv + stp * f) * w; ws += w;
+  }
+  return sum / ws;
+}
+]]></pass>
+</effect>

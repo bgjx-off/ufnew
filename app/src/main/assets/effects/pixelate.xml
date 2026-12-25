@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<effect id="visual.pixelate" name="Pixelate" category="Visual" order="11" thumbnail="effects/thumb/pixelate.png">
+    <param key="size" label="Block size" min="1" max="100" default="14" unit="px" type="slider"/>
+    <pass dx="0" dy="0"><![CDATA[
+vec4 fx(vec2 uv){
+  vec2 cell = max(u_size * uPx, 1.0) / uRes;
+  vec2 p = (floor(uv / cell) + 0.5) * cell;
+  return samp(p);
+}
+]]></pass>
+</effect>
